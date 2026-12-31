@@ -16,11 +16,11 @@ import TableLookup from './components/TableLookup';
 import FaqSection from './components/FaqSection';
 import { formatVND } from './utils';
 
-const MIN_INCOME = 1500000;
+const MIN_INCOME = 2200000;
 const MAX_INCOME = 50600000; 
 const STEP = 50000;
-const STATE_SUPPORT = 66000;
-const LOCAL_SUPPORT = 66000;
+const STATE_SUPPORT = 96800;
+const LOCAL_SUPPORT = 96800;
 const INFLATION_COEFFICIENT = 1.452;
 const MONTHLY_INTEREST_RATE = 0.0031; 
 
@@ -36,7 +36,7 @@ const PAYMENT_CYCLES = [
 ];
 
 export default function CalculatorLandingPage() {
-  const [selectedIncome, setSelectedIncome] = useState<number>(1500000);
+  const [selectedIncome, setSelectedIncome] = useState<number>(2200000);
   const [selectedCycle, setSelectedCycle] = useState<number>(1); 
   const [gender, setGender] = useState<'Nam' | 'Nữ'>('Nam'); 
   const [yearsOfContribution, setYearsOfContribution] = useState<number>(15); 
@@ -54,27 +54,35 @@ export default function CalculatorLandingPage() {
     const rawContribution = selectedIncome * 0.22;
     const totalSupport = STATE_SUPPORT + LOCAL_SUPPORT;
     const monthlyContribution = Math.max(0, rawContribution - totalSupport);
-    
-    let totalPayment = 0;
-    let totalSupportSaved = 0;
-    const undiscountedTotalPayment = monthlyContribution * selectedCycle;
-
+  
     const isDiscounted = selectedCycle >= 24;
-
+  
+    // Tiền hỗ trợ được trừ đủ, không chiết khấu
+    const totalSupportSaved = totalSupport * selectedCycle;
+    const undiscountedTotalPayment = monthlyContribution * selectedCycle;
+  
+    let totalPayment = undiscountedTotalPayment;
+    let interestSaved = 0;
+  
     if (isDiscounted) {
-      for (let i = 1; i <= selectedCycle; i++) {
-        totalPayment += monthlyContribution / Math.pow(1 + MONTHLY_INTEREST_RATE, i);
-        totalSupportSaved += totalSupport / Math.pow(1 + MONTHLY_INTEREST_RATE, i);
+      // Chiết khấu trên mức đóng gốc 22%
+      // Tháng đầu tiên i = 0, không chiết khấu
+      let discountedRawTotal = 0;
+  
+      for (let i = 0; i < selectedCycle; i++) {
+        discountedRawTotal +=
+          rawContribution / Math.pow(1 + MONTHLY_INTEREST_RATE, i);
       }
-      totalPayment = Math.round(totalPayment);
-      totalSupportSaved = Math.round(totalSupportSaved);
-    } else {
-      totalPayment = monthlyContribution * selectedCycle;
-      totalSupportSaved = totalSupport * selectedCycle;
+  
+      discountedRawTotal = Math.round(discountedRawTotal);
+  
+      totalPayment = Math.max(0, discountedRawTotal - totalSupportSaved);
+      interestSaved = Math.max(
+        0,
+        rawContribution * selectedCycle - discountedRawTotal
+      );
     }
-
-    const interestSaved = Math.max(0, undiscountedTotalPayment - totalPayment);
-
+  
     return {
       rawContribution,
       totalSupport,
@@ -184,12 +192,12 @@ export default function CalculatorLandingPage() {
       ? `\n- Ưu đãi: Áp dụng chiết khấu đóng trước (lãi suất đầu tư quỹ BHXH ~3.72%/năm)\n- Tiết kiệm thêm từ chiết khấu: ${formatVND(calculations.interestSaved)}`
       : '';
       
-    const message = `Kính gửi anh/chị, em xin gửi bảng tính toán chi tiết mức đóng BHXH Tự Nguyện dự kiến (áp dụng từ T7/2026):
+    const message = `Kính gửi anh/chị, em xin gửi bảng tính toán chi tiết mức đóng BHXH Tự Nguyện dự kiến (áp dụng từ 01/01/2027):
 
 1️⃣ THÔNG TIN ĐÓNG PHÍ CHI TIẾT (Quy định tại Điều 87 - Luật BHXH số 58/2014/QH13):
 - Mức thu nhập lựa chọn: ${formatVND(selectedIncome)} / tháng
 - Mức đóng cơ sở (22%): ${formatVND(calculations.rawContribution)} / tháng
-- Ngân sách hỗ trợ (Nhà nước + Địa phương): -132.000đ / tháng
+- Ngân sách hỗ trợ (Nhà nước + Địa phương): -${formatVND(calculations.totalSupport)}đ / tháng
 - Mức đóng thực tế: ${formatVND(calculations.monthlyContribution)} / tháng
 - Phương thức đóng: ${cycleText}${discountNote}
 👉 TỔNG SỐ TIỀN THỰC ĐÓNG CẢ CHU KỲ: ${formatVND(calculations.totalPayment)}
@@ -286,7 +294,7 @@ Anh/chị cần hỗ trợ thêm thông tin hoặc làm hồ sơ đăng ký cứ
                 <div className="mt-4">
                   <span className="text-xs text-slate-655 font-bold block mb-2">Mốc thu nhập tham khảo nhanh:</span>
                   <div className="flex flex-wrap gap-2">
-                    {[1500000, 5000000, 10000000, 20000000, 30000000, 40000000, 50600000].map((val) => (
+                    {[2200000, 5000000, 10000000, 20000000, 30000000, 40000000, 50600000].map((val) => (
                       <button
                         key={val}
                         onClick={() => setSelectedIncome(val)}
