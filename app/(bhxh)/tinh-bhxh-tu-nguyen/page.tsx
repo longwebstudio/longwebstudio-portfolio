@@ -1,30 +1,59 @@
-import { Metadata } from 'next';
+import type { Metadata } from 'next';
 import CalculatorLandingPage from './CalculatorLandingPage';
 
-// Tự động nhận diện URL môi trường để giải quyết cảnh báo metadataBase:
-// - Khi chạy thực tế trên Vercel: sử dụng VERCEL_URL hệ thống cấp sẵn.
-// - Khi chạy thử ở máy cá nhân (Local dev): sử dụng localhost:3000.
-// (Bạn có thể thay thế 'http://localhost:3000' bằng tên miền chính thức của bạn khi đưa lên chạy thực tế)
-// const siteUrl = process.env.VERCEL_URL 
-//   ? `https://${process.env.VERCEL_URL}` 
-//   : 'http://localhost:3000';
+const pageUrl =
+  'https://www.longwebstudio.io.vn/tinh-bhxh-tu-nguyen';
+
+const title =
+  'Công cụ tính mức đóng BHXH tự nguyện từ 01/01/2027 | ANLO';
+
+const description =
+  'Tính nhanh mức đóng BHXH tự nguyện từ 01/01/2027. Mức thấp nhất tại Hà Nội 290.400đ/tháng sau hỗ trợ 193.600đ. Tự động tính đóng hàng tháng, 3 tháng, 6 tháng, 12 tháng và chiết khấu đóng trước 2 - 5 năm.';
 
 export const metadata: Metadata = {
-  // metadataBase là bắt buộc để Next.js tạo liên kết tuyệt đối cho ảnh chia sẻ opengraph-image
-  metadataBase: new URL('https://www.longwebstudio.io.vn'), 
-  title: 'Công cụ tính mức đóng BHXH tự nguyện mới từ T7/2026',
-  description: 'Tính toán nhanh số tiền đóng Bảo hiểm xã hội tự nguyện trực tuyến theo các chu kỳ hàng tháng, 3 tháng, 6 tháng, 12 tháng, 2 năm, 3 năm, 4 năm, 5 năm. Hỗ trợ tự động giảm trừ ngân sách nhà nước & địa phương.',
+  metadataBase: new URL('https://www.longwebstudio.io.vn'),
+
+  title,
+  description,
+
   keywords: [
-    'bhxh tu nguyen',
-    'tinh muc dong bhxh',
-    'bao hiem xa hoi tu nguyen',
-    'cong cu tinh bhxh',
-    'tra cuu muc dong bhxh'
+    'bhxh tự nguyện',
+    'tính mức đóng bhxh tự nguyện',
+    'mức đóng bhxh tự nguyện 2027',
+    'bhxh tự nguyện từ 01/01/2027',
+    'đóng bhxh tự nguyện 290400',
+    'đóng bhxh tự nguyện 5 năm',
+    'chiết khấu đóng trước bhxh',
+    'bảo hiểm xã hội tự nguyện',
+    'công cụ tính bhxh',
+    'tra cứu mức đóng bhxh',
+    'ANLO',
   ],
+
+  alternates: {
+    canonical: pageUrl,
+  },
+
   openGraph: {
-    title: 'Công cụ tính mức đóng BHXH tự nguyện mới từ T7/2026',
-    description: 'Bảng tính tự động mức đóng BHXH tự nguyện và chiết khấu đóng trước từ 1 - 5 năm.',
+    title,
+    description:
+      'Cập nhật mức đóng BHXH tự nguyện từ 01/01/2027: thấp nhất 290.400đ/tháng tại Hà Nội. Tự động tính chiết khấu đóng trước 2 - 5 năm và dự tính lương hưu.',
+    url: pageUrl,
+    siteName: 'ANLO - Long Web Studio',
+    locale: 'vi_VN',
     type: 'website',
+  },
+
+  twitter: {
+    card: 'summary_large_image',
+    title,
+    description:
+      'Mức đóng BHXH tự nguyện thấp nhất từ 01/01/2027 tại Hà Nội là 290.400đ/tháng. Tính nhanh mức đóng và chiết khấu đóng trước 2 - 5 năm.',
+  },
+
+  robots: {
+    index: true,
+    follow: true,
   },
 };
 
