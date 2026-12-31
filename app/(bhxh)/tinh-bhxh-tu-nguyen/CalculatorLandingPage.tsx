@@ -194,7 +194,7 @@ export default function CalculatorLandingPage() {
 - Mức đóng thực tế: ${formatVND(calculations.monthlyContribution)} / tháng
 - Phương thức đóng: ${cycleText}${discountNote}
 👉 TỔNG SỐ TIỀN THỰC ĐÓNG CẢ CHU KỲ: ${formatVND(calculations.totalPayment)}
-(Tổng số tiền được giảm trừ: ${formatVND(calculations.totalSupportSaved + calculations.interestSaved)})
+(Đã giảm hỗ trợ: ${formatVND(calculations.totalSupportSaved)}${calculations.isDiscounted ? `, tiết kiệm thêm nhờ đóng trước: ${formatVND(calculations.interestSaved)}` : ''})
 
 2⃣ DỰ TÍNH QUYỀN LỢI LƯƠNG HƯU TƯƠNG LAI (*Dự tính tại năm tra cứu):
 - Đối tượng: Lao động ${gender}
@@ -575,21 +575,29 @@ Anh/chị cần hỗ trợ thêm thông tin hoặc làm hồ sơ đăng ký cứ
               </div>
             )}
 
-            <div className="rounded-xl border border-[#A7E3E8] bg-gradient-to-br from-[#EAF3FC] to-[#E6F7F9] p-4 text-center">
-              <span className="mb-1 block text-xs font-bold uppercase tracking-wider text-[#007A87]">
-                Tổng số tiền thực đóng
-              </span>
-              <span className="block bg-gradient-to-r from-[#0B4EA2] to-[#007A87] bg-clip-text text-3xl font-black text-transparent">
-                {formatVND(calculations.totalPayment)}
-              </span>
-              <div className="mt-2 text-xs font-bold text-[#0B4EA2]">
-                Tiết kiệm tổng cộng{' '}
-                {formatVND(
-                  calculations.totalSupportSaved + calculations.interestSaved
-                )}{' '}
-                nhờ ngân sách hỗ trợ &amp; chiết khấu!
-              </div>
-            </div>
+<div className="rounded-xl border border-[#A7E3E8] bg-gradient-to-br from-[#EAF3FC] to-[#E6F7F9] p-4 text-center">
+  <span className="mb-1 block text-xs font-bold uppercase tracking-wider text-[#007A87]">
+    Tổng số tiền thực đóng
+  </span>
+
+  <span className="block bg-gradient-to-r from-[#0B4EA2] to-[#007A87] bg-clip-text text-3xl font-black text-transparent">
+    {formatVND(calculations.totalPayment)}
+  </span>
+
+  <div className="mt-3 space-y-1 text-xs font-bold text-[#0B4EA2]">
+    <p>
+      Đã giảm hỗ trợ ngân sách:{' '}
+      {formatVND(calculations.totalSupportSaved)}
+    </p>
+
+    {calculations.isDiscounted && (
+      <p className="text-[#007A87]">
+        Tiết kiệm thêm nhờ đóng trước:{' '}
+        {formatVND(calculations.interestSaved)}
+      </p>
+    )}
+  </div>
+</div>
 
             <div className="space-y-2">
               <button
